@@ -20,6 +20,7 @@ namespace LobbyManagement
         public GroupDisplayControl()
         {
             InitializeComponent();
+            usernameTextBox.ContextMenuStrip = new();
             ApplyFA(userIconLabel, FontAwesomeIcons.User, 16);
         }
 
@@ -58,7 +59,16 @@ namespace LobbyManagement
 
         private void UsernameTextBox_Click(object sender, EventArgs e)
         {
-            Process.Start($"steam://url/SteamIDPage/{OwnerId}");
+            string url;
+            if (ModifierKeys.HasFlag(Keys.Control))
+            {
+                url = $"steam://url/SteamIDPage/{OwnerId}";
+            }
+            else
+            {
+                url = $"steam://joinlobby/{Program.GridAppId}/{LobbyId}/{OwnerId}";
+            }
+            Process.Start(url);
         }
 
         protected void SetComboBoxWritable(ComboBox cb, bool writable)

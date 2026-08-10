@@ -11,7 +11,7 @@ namespace LobbyManagement
 {
     internal static class Program
     {
-        const int gridAppId = 44350;
+        public const int GridAppId = 44350;
 
         public static FontFamily FontAwesome { get; private set; }
         public static ulong UserId { get; private set; }
@@ -23,7 +23,7 @@ namespace LobbyManagement
             {
                 return;
             }
-            File.WriteAllText("steam_appid.txt", gridAppId.ToString());
+            File.WriteAllText("steam_appid.txt", GridAppId.ToString());
             if (!SteamAPI.Init())
             {
                 throw new Exception("steam api not initialized");
