@@ -34,6 +34,7 @@
         {
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnMute = new System.Windows.Forms.Button();
             this.updateIntervalNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.performUpdatesCheckBox = new System.Windows.Forms.CheckBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -64,9 +65,10 @@
             // 
             this.panel1.AutoSize = true;
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.btnMute);
+            this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.updateIntervalNumericUpDown);
             this.panel1.Controls.Add(this.performUpdatesCheckBox);
-            this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.showLobbiesCheckBox);
             this.panel1.Controls.Add(this.showPlaylistsCheckBox);
@@ -78,9 +80,21 @@
             this.panel1.Controls.Add(this.myLobbyMgmtControl);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel1.Location = new System.Drawing.Point(0, 582);
+            this.panel1.MinimumSize = new System.Drawing.Size(0, 44);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1004, 144);
             this.panel1.TabIndex = 1;
+            // 
+            // btnMute
+            // 
+            this.btnMute.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btnMute.Location = new System.Drawing.Point(834, 0);
+            this.btnMute.Name = "btnMute";
+            this.btnMute.Size = new System.Drawing.Size(42, 42);
+            this.btnMute.TabIndex = 2;
+            this.btnMute.Text = "[volume]";
+            this.btnMute.UseVisualStyleBackColor = true;
+            this.btnMute.Click += new System.EventHandler(this.BtnMute_Click);
             // 
             // updateIntervalNumericUpDown
             // 
@@ -127,20 +141,22 @@
             // 
             // label2
             // 
+            this.label2.Dock = System.Windows.Forms.DockStyle.Left;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label2.Location = new System.Drawing.Point(714, 1);
+            this.label2.Location = new System.Drawing.Point(711, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(98, 41);
+            this.label2.Size = new System.Drawing.Size(101, 42);
             this.label2.TabIndex = 2;
             this.label2.Text = "seconds";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label1
             // 
+            this.label1.Dock = System.Windows.Forms.DockStyle.Right;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(870, 0);
+            this.label1.Location = new System.Drawing.Point(876, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(75, 41);
+            this.label1.Size = new System.Drawing.Size(75, 42);
             this.label1.TabIndex = 2;
             this.label1.Text = "Online";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -291,5 +307,6 @@
         private System.Windows.Forms.CheckBox performUpdatesCheckBox;
         private System.Windows.Forms.NumericUpDown updateIntervalNumericUpDown;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button btnMute;
     }
 }

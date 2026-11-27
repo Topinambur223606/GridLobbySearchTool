@@ -14,6 +14,8 @@
         public static readonly string HourglassHalf = FromCodePoint(0xF252);
         public static readonly string Stopwatch = FromCodePoint(0xF2F2);
         public static readonly string User = FromCodePoint(0xF007);
+        public static readonly string VolumeNormal = FromCodePoint(0xF6A8);
+        public static readonly string VolumeMute = FromCodePoint(0xF6A9);
 
         private static string FromCodePoint(int code) => new((char)code, 1);
     }

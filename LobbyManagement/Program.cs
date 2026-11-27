@@ -92,6 +92,15 @@ namespace LobbyManagement
             fc.AddMemoryFont(ptr, len);
             return handle;
         });
+
+        public static byte[] LoadResourceBytes(string resName)
+        {
+            var assembly = typeof(EmbeddedResourseManager).Assembly;
+            using Stream stream = assembly.GetManifestResourceStream(resPrefix + resName);
+            var res = new byte[stream.Length];
+            stream.Read(res, 0, res.Length);
+            return res;
+        }
     }
 }
 

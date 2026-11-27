@@ -9,8 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Resources\fa-solid-900.ttf" />
     <EmbeddedResource Include="Resources\fa-solid-900.ttf" />
+    <EmbeddedResource Include="Resources\se_lgods1.wav" />
+    <EmbeddedResource Include="Resources\se_lgods2.wav" />
+    <EmbeddedResource Include="Resources\se_lgods3.wav" />
+    <EmbeddedResource Include="Resources\se_lgods4.wav" />
   </ItemGroup>
 
   <ItemGroup>

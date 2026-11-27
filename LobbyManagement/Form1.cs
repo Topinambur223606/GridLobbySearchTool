@@ -1,9 +1,10 @@
 using GridSteamworksCommon;
+using LobbyManagement.VolumeSlider;
 using Steamworks;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using Timer = System.Timers.Timer;
 
@@ -14,6 +15,7 @@ namespace LobbyManagement
         private readonly IEnumerator<LobbyMatchList_t> queryEnumerator;
         private readonly Timer listUpdateTimer;
         private readonly Timer myLobbyPushUpdateTimer;
+        private readonly SliderPopup volumeSlider;
 
         public Form1(IEnumerator<LobbyMatchList_t> queryEnumerator)
         {
@@ -24,6 +26,15 @@ namespace LobbyManagement
             this.queryEnumerator = queryEnumerator;
             InitializeComponent();
             UpdateIntervalNumericUpDown_ValueChanged(this, EventArgs.Empty);
+            btnMute.Font = new Font(Program.FontAwesome, 16);
+            SetVolumeIcon(Sounds.Muted);
+
+            volumeSlider = new SliderPopup();
+            volumeSlider.Attach(btnMute);
+            volumeSlider.Value = Sounds.VolumeLevel;
+            volumeSlider.ValueCommitted += VolumeSlider_ValueCommitted;
+
+            EscPressed += Form1_EscPressed;
         }
 
         private void ListUpdateTimer_Elapsed(object sender, EventArgs e)
@@ -178,7 +189,14 @@ namespace LobbyManagement
         }
         private void OnMyLobbyMemberCountChange(object sender, bool changeIsPositive)
         {
-            Task.Run(() => Console.Beep(changeIsPositive ? 1000 : 500, 250));
+            if (changeIsPositive)
+            {
+                Sounds.OnJoin();
+            }
+            else
+            {
+                Sounds.OnLeave();
+            }
         }
 
         private void MyLobbyCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -248,6 +266,40 @@ namespace LobbyManagement
         private void UpdateIntervalNumericUpDown_ValueChanged(object sender, EventArgs e)
         {
             listUpdateTimer.Interval = 1000D * (double)updateIntervalNumericUpDown.Value;
+        }
+
+        private void Form1_EscPressed(object sender, EventArgs e)
+        {
+            volumeSlider.Cancel();
+        }
+
+        private event EventHandler EscPressed;
+
+        protected override bool ProcessDialogKey(Keys keyData)
+        {
+            if (Form.ModifierKeys == Keys.None && keyData == Keys.Escape)
+            {
+                EscPressed?.Invoke(this, EventArgs.Empty);
+                return true;
+            }
+            return base.ProcessDialogKey(keyData);
+        }
+
+        private void VolumeSlider_ValueCommitted(object sender, EventArgs e)
+        {
+            Sounds.SetVolume(volumeSlider.Value);
+        }
+
+        private void BtnMute_Click(object sender, EventArgs e)
+        {
+            var newMuted = !Sounds.Muted;
+            Sounds.SetMuted(newMuted);
+            SetVolumeIcon(newMuted);
+        }
+
+        private void SetVolumeIcon(bool muted)
+        {
+            btnMute.Text = muted ? FontAwesomeIcons.VolumeMute : FontAwesomeIcons.VolumeNormal;
         }
     }
 }
